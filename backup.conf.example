@@ -1,0 +1,14 @@
+# simple-backup config: one backup job per line.
+#
+#   source ; target1 [; target2 [; target3]]
+#
+# - 1 to 3 targets per line; the source is copied recursively into each of them.
+# - Separator is ';'. If a path contains ';', write that line with '|' instead.
+# - Paths must be absolute (D:\..., \\server\share\...). %ENV% variables are allowed.
+# - Quotes around paths are optional. Lines starting with # are comments.
+# - Save as UTF-8 (Notepad default) so umlauts in paths work.
+
+%USERPROFILE%\Documents ; E:\Backup\Documents ; \\nas\backup\Documents
+%USERPROFILE%\Pictures  ; E:\Backup\Pictures
+"D:\Projects"           ; E:\Backup\Projects ; F:\Backup\Projects ; \\nas\backup\Projects
+D:\Odd;name | E:\Backup\Odd;name
